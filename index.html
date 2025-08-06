@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda de Joyas</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+      margin: 0;
+      min-height: 100vh;
+    }
+    header {
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(79,140,255,0.07);
+      padding: 24px 0 12px 0;
+      text-align: center;
+      border-radius: 0 0 18px 18px;
+    }
+    header h1 {
+      margin: 0 0 10px 0;
+      color: #4f8cff;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+    }
+    nav a {
+      color: #2d3a4b;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #4f8cff;
+      text-decoration: underline;
+    }
+    .mensaje-bienvenida {
+      background: linear-gradient(90deg, #ffe5ec 0%, #e0eafc 100%);
+      color: #4f8cff;
+      font-size: 1.3rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 16px 0 10px 0;
+      border-radius: 12px;
+      margin: 24px auto 0 auto;
+      max-width: 500px;
+      box-shadow: 0 2px 12px rgba(79,140,255,0.07);
+      letter-spacing: 0.5px;
+    }
+    .hero {
+      text-align: center;
+      margin: 40px auto 30px auto;
+      padding: 32px 16px;
+      background: #fff;
+      border-radius: 18px;
+      max-width: 700px;
+      box-shadow: 0 4px 24px rgba(79,140,255,0.09);
+    }
+    .hero h2 {
+      color: #2d3a4b;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: #555;
+      font-size: 1.1rem;
+    }
+    #productos {
+      max-width: 900px;
+      margin: 0 auto 40px auto;
+      padding: 24px 16px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(79,140,255,0.09);
+    }
+    #productos h2 {
+      color: #4f8cff;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .producto-card {
+      background: #f7faff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.07);
+      padding: 18px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .producto-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 6px 24px rgba(79,140,255,0.13);
+    }
+    .producto-card img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+    .producto-card h3 {
+      margin: 10px 0 6px 0;
+      color: #2d3a4b;
+      font-size: 1.1rem;
+    }
+    .producto-card p {
+      color: #555;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+    .producto-card .precio {
+      color: #4f8cff;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .producto-card button {
+      background: #4f8cff;
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .producto-card button:hover {
+      background: #2563eb;
+    }
+    #contacto {
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(79,140,255,0.09);
+      padding: 32px 18px 24px 18px;
+    }
+    #contacto h2 {
+      color: #4f8cff;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    #form-contacto {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    #form-contacto input, #form-contacto textarea {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #b3c6e0;
+      font-size: 1rem;
+      resize: none;
+    }
+    #form-contacto button {
+      background: #4f8cff;
+      color: #fff;
+      border: none;
+      padding: 10px 0;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+    #form-contacto button:hover {
+      background: #2563eb;
+    }
+    #mensaje-envio {
+      text-align: center;
+      margin-top: 12px;
+      color: #27ae60;
+      font-weight: 500;
+      min-height: 22px;
+    }
+    footer {
+      text-align: center;
+      padding: 18px 0 10px 0;
+      color: #888;
+      background: transparent;
+      font-size: 1rem;
+      margin-top: 30px;
+    }
+    @media (max-width: 700px) {
+      .hero, #productos, #contacto {
+        padding: 16px 4vw;
+      }
+      .mensaje-bienvenida {
+        font-size: 1.05rem;
+        padding: 12px 0 8px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bienvenido a Diamantinos</h1>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#contacto">Contáctenos</a>
+    </nav>
+  </header>
+
+  <div class="mensaje-bienvenida">Hola, Sergio, a tus órdenes</div>
+
+  <section id="inicio" class="hero">
+    <h2>Bienvenido a nuestra colección exclusiva</h2>
+    <p>Joyas elegantes y únicas hechas con amor.</p>
+  </section>
+
+  <section id="productos">
+    <h2>Productos</h2>
+    <div id="lista-productos" class="productos-grid"></div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contáctenos</h2>
+    <form id="form-contacto">
+      <input type="text" name="nombre" placeholder="Tu nombre" required>
+      <input type="email" name="email" placeholder="Tu correo" required>
+      <textarea name="mensaje" placeholder="Tu mensaje" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+    <div id="mensaje-envio"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Tienda de Joyas</p>
+  </footer>
+
+  <script>
+    // Productos de ejemplo
+    const productos = [
+      {
+        nombre: "Anillo de Plata",
+        descripcion: "Anillo elegante de plata 925 con incrustaciones de zirconia.",
+        precio: "$1,200 MXN",
+        imagen: "https://cdn-icons-png.flaticon.com/512/3082/3082039.png"
+      },
+      {
+        nombre: "Collar de Oro",
+        descripcion: "Collar de oro 14k con dije de corazón.",
+        precio: "$3,500 MXN",
+        imagen: "https://cdn-icons-png.flaticon.com/512/3082/3082042.png"
+      },
+      {
+        nombre: "Aretes de Perla",
+        descripcion: "Aretes clásicos con perlas naturales.",
+        precio: "$950 MXN",
+        imagen: "https://cdn-icons-png.flaticon.com/512/3082/3082044.png"
+      }
+    ];
+
+    // Renderizar productos
+    const lista = document.getElementById('lista-productos');
+    productos.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'producto-card';
+      card.innerHTML = `
+        <img src="${prod.imagen}" alt="${prod.nombre}">
+        <h3>${prod.nombre}</h3>
+        <p>${prod.descripcion}</p>
+        <div class="precio">${prod.precio}</div>
+        <button>Comprar</button>
+      `;
+      lista.appendChild(card);
+    });
+
+    // Formulario de contacto
+    document.getElementById('form-contacto').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('mensaje-envio').textContent = "¡Gracias por contactarnos! Pronto te responderemos.";
+      this.reset();
+    });
+  </script>
+</body>
